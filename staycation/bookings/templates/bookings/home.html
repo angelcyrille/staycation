@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home | Staycation{% endblock %}
+
+{% block content %}
+
+<!-- HERO SLIDER -->
+<div id="staycationHero" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+
+    <!-- SMDC Wind Residences -->
+    <div class="carousel-item active vh-100">
+      <img src="{% static 'img/room1.jpg' %}" class="d-block w-100 h-100 object-fit-cover" alt="SMDC Wind Residences">
+      <div class="carousel-caption d-flex flex-column justify-content-center align-items-center">
+        <h1 class="fw-bold">SMDC Wind Residences</h1>
+        <h4>Tagaytay</h4>
+        <p>Experience luxury with stunning city views</p>
+        <a href="{% url 'book_room1' %}" class="btn btn-danger btn-lg">Book Now</a>
+      </div>
+    </div>
+
+    <!-- Villa Resort Indang -->
+    <div class="carousel-item vh-100">
+      <img src="{% static 'img/room2.jpg' %}" class="d-block w-100 h-100 object-fit-cover" alt="Villa Resort Indang">
+      <div class="carousel-caption d-flex flex-column justify-content-center align-items-center">
+        <h1 class="fw-bold">Villa Resort</h1>
+        <h4>Indang, Cavite</h4>
+        <p>A tropical paradise perfect for families & friends</p>
+        <a href="{% url 'book_room2' %}" class="btn btn-danger btn-lg">Book Now</a>
+      </div>
+    </div>
+
+    <!-- Baguio Mountain Home -->
+    <div class="carousel-item vh-100">
+      <img src="{% static 'img/room3.jpg' %}" class="d-block w-100 h-100 object-fit-cover" alt="Baguio Mountain Home">
+      <div class="carousel-caption d-flex flex-column justify-content-center align-items-center">
+        <h1 class="fw-bold">Baguio Mountain Home</h1>
+        <h4>Baguio</h4>
+        <p>Cozy mountain retreat for relaxation and fresh air</p>
+        <a href="{% url 'book_room3' %}" class="btn btn-danger btn-lg">Book Now</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#staycationHero" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#staycationHero" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+
+  <!-- Indicators -->
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#staycationHero" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#staycationHero" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#staycationHero" data-bs-slide-to="2"></button>
+  </div>
+</div>
+
+<!-- Floating chat button -->
+<a href="#" class="chat-btn">💬 Talk with Us</a>
+
+{% endblock %}

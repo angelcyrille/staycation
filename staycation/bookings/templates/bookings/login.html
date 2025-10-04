@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load widget_tweaks %}
+{% block title %}Login | Staycation{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center vh-100 flex-column">
+
+  <!-- Display messages -->
+  {% if messages %}
+    <div class="messages mb-3">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- Login Form -->
+  <form class="form" id="login-form" method="post">
+    {% csrf_token %}
+
+    <span class="input-span">
+  <label for="id_username_or_email" class="label">Username or Email</label>
+  {{ login_form.username_or_email|add_class:"input-field" }}
+</span>
+
+    <span class="input-span">
+      <label for="password" class="label">Password</label>
+      {{ login_form.password }}
+    </span>
+
+    <span class="span">
+      <a href="{% url 'password_reset' %}">Forgot password?</a>
+    </span>
+
+    <input class="submit" type="submit" name="login" value="Log in" />
+
+    <span class="span">
+      Don't have an account? <a href="#" id="toggle-signup">Sign up</a>
+    </span>
+  </form>
+
+  <!-- Signup Form (hidden by default) -->
+<form class="form" id="signup-form" method="post" style="display:none;">
+  {% csrf_token %}
+
+  <span class="input-span">
+    <label for="id_username" class="label">Username</label>
+    {{ signup_form.username }}
+    {% for error in signup_form.username.errors %}
+      <span class="text-danger">{{ error }}</span>
+    {% endfor %}
+  </span>
+  
+  <span class="input-span">
+    <label for="id_email" class="label">Email</label>
+    {{ signup_form.email }}
+    {% for error in signup_form.email.errors %}
+      <span class="text-danger">{{ error }}</span>
+    {% endfor %}
+  </span>
+
+  <span class="input-span">
+    <label for="id_password1" class="label">Password</label>
+    {{ signup_form.password1 }}
+    {% for error in signup_form.password1.errors %}
+      <span class="text-danger">{{ error }}</span>
+    {% endfor %}
+  </span>
+
+  <span class="input-span">
+    <label for="id_password2" class="label">Confirm Password</label>
+    {{ signup_form.password2 }}
+    {% for error in signup_form.password2.errors %}
+      <span class="text-danger">{{ error }}</span>
+    {% endfor %}
+  </span>
+
+  <input class="submit" type="submit" name="signup" value="Sign up" />
+  <span class="span">
+    Already have an account? <a href="#" id="toggle-login">Login</a>
+  </span>
+</form>
+
+</div>
+
+{% endblock %}
