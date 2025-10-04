@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Home | Staycation{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center vh-100 flex-column">
+    <h1>Welcome to Staycation!</h1>
+    <p>Plan your perfect stay with us.</p>
+
+    <a href="#" id="book-now-btn" class="book-now">Book Now</a>
+
+<div id="booking-popup" class="popup" style="display:none;">
+  <div class="popup-content">
+    <span id="close-popup" class="close">&times;</span>
+    <h2>Select Your Dates</h2>
+
+    <div class="calendar-controls">
+      <button id="prevMonthBtn">&lt;</button>
+      <span id="currentMonthYear"></span>
+      <button id="nextMonthBtn">&gt;</button>
+    </div>
+
+    <div id="calendar" class="calendar-grid"></div>
+
+    <button id="confirm-booking" class="submit">Confirm Booking</button>
+  </div>
+</div>
+
+
+{% endblock %}

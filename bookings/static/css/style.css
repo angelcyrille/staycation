@@ -1,0 +1,170 @@
+
+/* Custom form styles from Uiverse.io by bociKond */
+.form {
+  --bg-light: #efefef;
+  --bg-dark: #707070;
+  --clr: #58bc82;
+  --clr-alpha: #9c9c9c60;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 300px;
+  background-color: #fff; /* optional: makes form pop */
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.form .input-span {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form input[type="text"],
+.form input[type="email"],
+.form input[type="password"] {
+  border-radius: 0.5rem;
+  padding: 1rem 0.75rem;
+  width: 100%;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--clr-alpha);
+  outline: 2px solid var(--bg-dark);
+}
+
+.form input[type="text"]:focus,
+.form input[type="email"]:focus,
+.form input[type="password"]:focus {
+  outline: 2px solid var(--clr);
+}
+
+.label {
+  align-self: flex-start;
+  color: var(--clr);
+  font-weight: 600;
+}
+
+.form .submit {
+  padding: 1rem 0.75rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 3rem;
+  background-color: var(--bg-dark);
+  color: var(--bg-light);
+  border: none;
+  cursor: pointer;
+  transition: all 300ms;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form .submit:hover {
+  background-color: var(--clr);
+  color: var(--bg-dark);
+}
+
+.span {
+  text-decoration: none;
+  color: var(--bg-dark);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.span a {
+  color: var(--clr);
+  text-decoration: none;
+}
+
+.span a:hover {
+  text-decoration: underline;
+}
+
+/* Centering container */
+.d-flex {
+  display: flex;
+}
+
+.justify-content-center {
+  justify-content: center;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.vh-100 {
+  height: 100vh;
+}
+
+.flex-column {
+  flex-direction: column;
+  gap: 1rem;
+}
+
+
+
+
+.book-now {
+  padding: 1rem 2rem;
+  background: #58bc82;
+  color: white;
+  border-radius: 3rem;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+.book-now:hover { background: #45a16b; }
+
+.popup {
+    display: none;
+    position: fixed;
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+}
+
+#calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 40px);
+    gap: 5px;
+    margin: 1rem 0;
+}
+
+.day {
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 5px;
+    background: #e0f7fa;
+}
+
+.day:hover:not(.disabled) {
+    background: #80deea;
+}
+
+.day.selected {
+    background: #26c6da;
+    color: #fff;
+}
+
+.day.disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
