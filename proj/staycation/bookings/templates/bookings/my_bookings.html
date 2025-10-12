@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}My Bookings | Staycation{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>My Booking Summary</h2>
+    {% if check_in and check_out and guests %}
+        <div class="card mt-3 p-4 shadow-sm">
+            <h4>{{ unit_name }}</h4>
+            <p><strong>Location:</strong> {{ location }}</p>
+            <p><strong>Check-in Date:</strong> {{ check_in }}</p>
+            <p><strong>Check-out Date:</strong> {{ check_out }}</p>
+            <p><strong>Guests:</strong> {{ guests }}</p>
+            <p><strong>Total Price:</strong> ₱{{ total_price }}</p>
+        </div>
+        <a href="{% url 'home' %}" class="btn btn-primary mt-3">Back to Home</a>
+    {% else %}
+        <p>You currently have no bookings.</p>
+    {% endif %}
+</div>
+{% endblock %}
