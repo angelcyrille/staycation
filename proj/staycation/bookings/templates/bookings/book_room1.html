@@ -38,7 +38,20 @@
         <div class="col-md-5">
             <div class="card shadow p-4 sticky-top" style="top: 100px;">
                 <h3 class="text-danger fw-bold">₱4,200/night</h3>
-                <form method="POST" action="{% url 'my_bookings' %}">
+
+                <!-- ✅ Show success messages -->
+                {% if messages %}
+                <div class="mt-3">
+                    {% for message in messages %}
+                        <div class="alert alert-success" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- ✅ Booking form -->
+                <form method="POST" action="">
                     {% csrf_token %}
                     <div class="mb-3">
                         <label>Check-in Date *</label>
@@ -58,9 +71,12 @@
                             <option value="4">4 Guests</option>
                         </select>
                     </div>
+
+                    <!-- Hidden fields for backend -->
                     <input type="hidden" name="unit_name" value="Villa Resort">
                     <input type="hidden" name="location" value="Indang, Cavite">
-                    <button type="submit" class="btn btn-danger w-100">Book Now</button>
+
+                    <button type="submit" class="btn btn-danger w-100 mt-2">Book Now</button>
                 </form>
             </div>
         </div>
